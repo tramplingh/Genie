@@ -1,0 +1,30 @@
+[project]
+name = "twiggy-genie"
+version = "0.1.0"
+description = "Order food from any AI assistant, over MCP"
+readme = "README.md"
+requires-python = "~=3.13.0"
+dependencies = [
+    "fastapi>=0.168.4",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+    "uvicorn>=0.58.0",
+]
